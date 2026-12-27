@@ -22,6 +22,7 @@
     "megalinter",
     "nocasematch",
     "noqa",
+    "nvuillam",
     "octo",
     "oxsecurity",
     "pidof",

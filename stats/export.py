@@ -6,7 +6,8 @@ import sys
 import tempfile
 import urllib.request
 
-API = "http://code-host.internal/api"
+# The code host is on the internal network, in HTTP: its address does not change here
+API = "http://code-host.internal/api"  # DevSkim: ignore DS137138
 
 
 def fetch(repo, token):
@@ -27,7 +28,7 @@ def restore(path):
     """Read back the pull requests written by save()."""
     with open(path, "rb") as pulls_file:
         # The file is written by save() on the same server, not received from outside
-        return pickle.load(pulls_file)  # nosec B301
+        return pickle.load(pulls_file)  # nosec B301 # DevSkim: ignore DS425000
 
 
 def run(repos):

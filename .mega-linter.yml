@@ -31,7 +31,6 @@ DISABLE_ERRORS_LINTERS:
   - REPOSITORY_TRIVY
   - SPELL_CSPELL
   - SPELL_LYCHEE
-  - SQL_SQLFLUFF
 
 # Uncomment if you want MegaLinter to detect errors but not block CI to pass
 # DISABLE_ERRORS: true

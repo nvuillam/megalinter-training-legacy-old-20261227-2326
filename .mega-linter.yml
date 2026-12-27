@@ -22,12 +22,6 @@ EXTENDS:
 # - COPYPASTE # Uncomment to disable checks of excessive copy-pastes
 # - SPELL # Uncomment to disable checks of spelling mistakes
 
-# Legacy debt, remove when fixed: these linters fail on the existing code. They keep reporting and do not block, the others block.
-# SPELL_LYCHEE checks external websites, its count changes without any code change (same as the shared settings)
-DISABLE_ERRORS_LINTERS:
-  - SPELL_CSPELL
-  - SPELL_LYCHEE
-
 # Uncomment if you want MegaLinter to detect errors but not block CI to pass
 # DISABLE_ERRORS: true
 

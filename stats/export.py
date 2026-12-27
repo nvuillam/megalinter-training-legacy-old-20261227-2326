@@ -13,7 +13,7 @@ def fetch(repo, token):
     """Download the closed pull requests of a repository."""
     url = API + "/repos/" + repo + "/pulls?state=closed"
     req = urllib.request.Request(url, headers={"Authorization": "token " + token})
-    # The URL starts with the http:// address of the code host: no file: or custom scheme
+    # The URL starts with the http:// address of the code host, never file:
     return urllib.request.urlopen(req).read()  # nosec B310
 
 

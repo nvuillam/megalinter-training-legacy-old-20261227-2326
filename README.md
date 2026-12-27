@@ -34,4 +34,4 @@ npx mega-linter-runner@beta --install-hooks pre-commit pre-push
 - To remove the hooks: `npx mega-linter-runner@beta --uninstall-hooks`.
 - To run the same checks by hand: `npx mega-linter-runner@beta --native`.
 
-Some linters can run code of the repository (their configuration files, `PRE_COMMANDS`). The hooks skip them until you approve the repository with `npx mega-linter-runner@beta --approve-repo`. Read the files that the command lists first, and approve only a repository whose contributors you trust. The linters of this repository need no approval.
+Some linters can run code of the repository (their configuration files, `PRE_COMMANDS`). The hooks skip them until you approve the repository with `npx mega-linter-runner@beta --approve-repo`. Read the files that the command lists first, and approve only a repository whose contributors you trust.

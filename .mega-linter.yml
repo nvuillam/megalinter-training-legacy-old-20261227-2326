@@ -5,9 +5,8 @@
 ---
 # MegaLinter Docker image flavor and version, used by mega-linter-runner and coding agents
 MEGALINTER_FLAVOR: all
-MEGALINTER_VERSION: beta
 
-# Shared settings of the Patchwork repositories (APPLY_FIXES, disabled linters, reports, timeout)
+# Shared settings of the Patchwork repositories (MegaLinter version, disabled linters, reports, timeout)
 EXTENDS:
   - https://raw.githubusercontent.com/nvuillam/megalinter-training-config/main/mega-linter-base.yml
 
@@ -41,3 +40,24 @@ DISABLE_ERRORS_LINTERS:
 
 # Uncomment if you want MegaLinter to detect errors but not block CI to pass
 # DISABLE_ERRORS: true
+
+# Linters run by native mode (without Docker), for the git hooks and local checks. CI keeps running every active linter
+NATIVE_LINTERS:
+  - ACTION_ACTIONLINT
+  - ACTION_ZIZMOR
+  - BASH_EXEC
+  - BASH_SHELLCHECK
+  - BASH_SHFMT
+  - DOCKERFILE_HADOLINT
+  - JSON_JSONLINT
+  - JSON_PRETTIER
+  - MARKDOWN_MARKDOWNLINT
+  - MARKDOWN_MARKDOWN_TABLE_FORMATTER
+  - PYTHON_BANDIT
+  - PYTHON_BLACK
+  - PYTHON_FLAKE8
+  - PYTHON_ISORT
+  - PYTHON_RUFF
+  - SQL_SQLFLUFF
+  - YAML_PRETTIER
+  - YAML_YAMLLINT

@@ -5,7 +5,7 @@ name: MegaLinter
 
 # Trigger mega-linter at every push. Action will also be visible from
 # Pull Requests to main
-on: # yamllint disable-line rule:truthy
+"on":
   # Comment this line to trigger action only on pull-requests
   # (not recommended if you don't pay for GH Actions)
   push:
@@ -48,6 +48,8 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
+      # Upload the findings to the Security tab of the repository
+      security-events: write
 
     steps:
       # Git Checkout
@@ -65,6 +67,7 @@ jobs:
           # Only define `secrets.PAT` if you fully understand the trade-off.
           token: ${{ secrets.PAT || secrets.GITHUB_TOKEN }}
           # persist-credentials: false # Comment this line and uncomment the next one if you use APPLY_FIXES
+          # Kept on purpose: the job pushes the fixes of the linters with the credentials of the checkout
           persist-credentials: true # zizmor: ignore[artipacked]
 
           # If you use VALIDATE_ALL_CODEBASE = true, you can remove this line to
@@ -84,6 +87,7 @@ jobs:
             github.event_name == 'push' ||
             github.event.pull_request.head.repo.full_name == github.repository
           )
+        # A failure here must not fail the job: the step only decides whether the fixes are applied
         continue-on-error: true
         env:
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -101,9 +105,10 @@ jobs:
       # MegaLinter
       - name: MegaLinter
 
-        # You can override MegaLinter flavor used to have faster performances
-        # More info at https://megalinter.io/latest/flavors/
-        uses: oxsecurity/megalinter@beta # zizmor: ignore[unpinned-uses]
+        # Custom flavor of Patchwork: only the linters the project needs (https://github.com/nvuillam/megalinter-custom-flavor-patchwork-walk)
+        # The image is referenced directly, at its beta tag: the action of the flavor points to the latest tag, which is not built yet.
+        # Not pinned to a hash on purpose: the project follows the beta of MegaLinter (MEGALINTER_VERSION: beta)
+        uses: docker://ghcr.io/nvuillam/megalinter-custom-flavor-patchwork-walk/megalinter-custom-flavor:beta # zizmor: ignore[unpinned-uses]
 
         id: ml
 
@@ -122,7 +127,7 @@ jobs:
           #     github.event_name == 'push' &&
           #     github.ref == 'refs/heads/main'
           #   }}
-          # Progressive rollout: a pull request lints its changes, main lints everything
+          # Pull requests lint only the files they change, main lints everything
           VALIDATE_ALL_CODEBASE: >-
             ${{
               github.event_name == 'push' &&
@@ -165,6 +170,21 @@ jobs:
           path: |
             megalinter-reports
             mega-linter.log
+
+      # Send the findings to the Security tab of the repository (Code scanning)
+      # Not for pull requests from forks: their token can not write security events
+      - name: Upload the findings to the GitHub Security tab
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        if: >-
+          !cancelled() &&
+          hashFiles('megalinter-reports/megalinter-report.sarif') != '' &&
+          (
+            github.event_name == 'push' ||
+            github.event.pull_request.head.repo.full_name == github.repository
+          )
+        with:
+          sarif_file: megalinter-reports/megalinter-report.sarif
+          category: megalinter
 
       # Create pull request if applicable
       # (for now works only on PR from same repository, not from forks)

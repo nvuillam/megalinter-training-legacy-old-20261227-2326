@@ -25,7 +25,6 @@ EXTENDS:
 # Legacy debt, remove when fixed: these linters fail on the existing code. They keep reporting and do not block, the others block.
 # SPELL_LYCHEE checks external websites, its count changes without any code change (same as the shared settings)
 DISABLE_ERRORS_LINTERS:
-  - BASH_SHELLCHECK
   - DOCKERFILE_HADOLINT
   - PYTHON_BANDIT
   - PYTHON_FLAKE8

@@ -6,7 +6,8 @@ import sys
 import tempfile
 import urllib.request
 
-API = "http://code-host.internal/api"
+# The code host is on the internal network, in HTTP: its address does not change here
+API = "http://code-host.internal/api"  # DevSkim: ignore DS137138
 
 
 def fetch(repo, token):

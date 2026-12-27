@@ -1,0 +1,2 @@
+# DS-0002 (no non-root USER, HIGH): accepted for Dockerfile, cron must run as root to run the jobs of the users
+DS-0002

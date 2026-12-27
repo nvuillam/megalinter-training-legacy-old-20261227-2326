@@ -8,6 +8,5 @@ COPY . /opt/reviewer-stats
 RUN chmod 777 /opt/reviewer-stats
 HEALTHCHECK CMD ["pidof", "cron"]
 # cron has to run as root to run the jobs of the users: the container keeps the root user
-# trivy:ignore:DS-0002
 # checkov:skip=CKV_DOCKER_3: cron must run as root
 CMD ["cron", "-f"]
